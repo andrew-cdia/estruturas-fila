@@ -11,20 +11,20 @@ typedef struct Documento
 
 typedef Documento ELEMENTO;
 
-typedef struct Fila
+typedef struct Fila_estatica
 {
     ELEMENTO fila[MAX_SIZE];
     int inicio;
     int qtd;
-} Fila;
+} Fila_estatica;
 
-Fila inicializar_fila(Fila *f)
+Fila_estatica inicializar_fila(Fila_estatica *f)
 {
     f->inicio = 0;
     f->qtd = 0;
 }
 
-bool filaCheia(Fila *f)
+bool filaCheia(Fila_estatica *f)
 {
     if (f->qtd >= MAX_SIZE)
     {
@@ -33,7 +33,7 @@ bool filaCheia(Fila *f)
     return false;
 }
 
-bool filaVazia(Fila *f)
+bool filaVazia(Fila_estatica *f)
 {
     if (f->qtd == 0)
     {
@@ -42,7 +42,7 @@ bool filaVazia(Fila *f)
     return false;
 }
 
-bool pop(Fila *f, ELEMENTO *out)
+bool pop(Fila_estatica *f, ELEMENTO *out)
 {
     if (filaVazia(f))
     {
@@ -55,7 +55,7 @@ bool pop(Fila *f, ELEMENTO *out)
     return true;
 }
 
-void push(Fila *f, ELEMENTO v)
+void push(Fila_estatica *f, ELEMENTO v)
 {
     if (filaCheia(f))
     {
@@ -66,7 +66,7 @@ void push(Fila *f, ELEMENTO v)
     f->qtd++;
 }
 
-void exibir_fila(Fila *f)
+void exibir_fila(Fila_estatica *f)
 {
     int index = f->inicio;
 

@@ -3,7 +3,7 @@
 
 int main()
 {
-    Fila f;
+    Fila_estatica f;
     inicializar_fila(&f);
 
     int id, tamanho, resp, res;
@@ -13,7 +13,7 @@ int main()
         printf("Escolha sua acao:\n");
         printf("(1) Adicionar documento a fila:\n");
         printf("(2) Imprimir documento:\n");
-        printf("(3) Imprimir Fila:\n");
+        printf("(3) Imprimir Fila_estatica:\n");
         printf("(0) Sair:\n");
         scanf("%d", &resp);
 

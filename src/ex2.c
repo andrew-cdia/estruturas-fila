@@ -5,7 +5,7 @@ int main()
 {
     int out, res;
 
-    Fila f;
+    Fila_estatica f;
     inicializar_fila(&f);
 
     push(&f, 1);

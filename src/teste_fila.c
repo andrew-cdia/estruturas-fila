@@ -3,17 +3,20 @@
 
 int main()
 {
-    Fila f;
+    Fila_dinamica f;
     inicializar_fila(&f);
 
     int id, tamanho, resp, res;
     int d;
+
     while (1)
     {
         printf("Escolha sua acao:\n");
         printf("(1) Adicionar a fila:\n");
         printf("(2) Retirar da fila:\n");
         printf("(3) Imprimir Fila:\n");
+        printf("(4) Reiniciar Fila:\n");
+        printf("(5) Tamanho da Fila:\n");
         printf("(0) Sair:\n");
         scanf("%d", &resp);
 
@@ -37,12 +40,21 @@ int main()
             }
             else
             {
-                printf("Nao ha documentos na fila.\n");
+                printf("Nao ha elementos na fila.\n");
             }
         }
         else if (resp == 3)
         {
             exibir_fila(&f);
         }
+        else if (resp == 4)
+        {
+            reinicializar_fila(&f);
+        }
+        else if (resp == 5)
+        {
+            tamanho_fila(&f);
+        }
     }
+    reinicializar_fila(&f);
 }

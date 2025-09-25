@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <stdbool.h>
 
 typedef int ELEMENTO;
 
@@ -9,88 +10,90 @@ typedef struct Node
     Node *proximo;
 } Node;
 
-typedef struct Fila
+typedef struct Fila_dinamica
 {
+    Node* primeiro;
     Node* ultimo;
-} Fila;
+    int tamanho;
+} Fila_dinamica;
 
-void inicializar_fila(Fila *f)
+void inicializar_fila_dinamica(Fila_dinamica *f)
 {
-    f->ultimo = nullptr;
+    f->primeiro = NULL;
+    f->ultimo = f->primeiro;
+    f->tamanho = 0;
+}    
+
+void reinicializar_fila_dinamica(Fila_dinamica *f)
+{
+    Node *p = f->primeiro;
+
+    while (f->primeiro != NULL)
+    {
+        f->primeiro = f->primeiro->proximo;
+        free(p);
+        p = f->primeiro;
+    }
+    f->tamanho = 0;
+    f->ultimo = f->primeiro;
 }
 
-void push(Fila *f, ELEMENTO v)
+int tamanho_fila_dinamica(Fila_dinamica *f)
 {
-    Node *n = (Node*)malloc(sizeof(Node));
-    n->valor = v;
-    n->proximo = NULL;
+    return f->tamanho;
+}
 
-    Node *p = f->ultimo;
+bool push_dinamica(Fila_dinamica *f, ELEMENTO v)
+{
+    Node *p = (Node*)malloc(sizeof(Node));
     if (p == NULL)
-    {
-        p = n;
-        return;
-    }
-
-    while (p->proximo != NULL)
-    {
-        p = p->proximo;
-    }
-    p->proximo = n;
-}
-
-bool pop(Fila *f, ELEMENTO *v)
-{
-    if (f->ultimo == NULL)
     {
         return false;
     }
-    Node *p = f->ultimo;
-    while (p->proximo != NULL)
+
+    p->valor = v;
+    p->proximo = NULL;
+
+    if (f->tamanho == 0)
     {
-        p = p->proximo;
+        f->primeiro = p;
     }
-    *v = p->valor;
-    free(p);
+    else
+    {
+        f->ultimo->proximo = p;
+    }
+    f->ultimo = p;
+
+    f->tamanho++;   
+
     return true;
 }
 
-int tamanho_fila(Fila *f)
+bool pop_dinamica(Fila_dinamica *f, ELEMENTO *r)
 {
-    int qtd = 0;
-    Node *p = f->ultimo;
-
-    while (p->proximo != NULL)
+    if (f->tamanho == 0)
     {
-        qtd++;
-        p = p->proximo;
+        return false;
     }
 
-    return qtd;
+    Node *p = f->primeiro;
+    *r = p->valor;
+    f->primeiro = f->primeiro->proximo;
+    free(p);
+    f->tamanho--;
+
+    return true;
 }
 
-void exibir_fila(Fila *f)
+void exibir_fila_dinamica(Fila_dinamica *f)
 {
-    int qtd = 1;
-    Node *p = f->ultimo;
-
+    int i = 1;
+    Node *p = f->primeiro;
+    
     while (p != NULL)
     {
-        printf("%d : %d\n", qtd, p->valor);
+        printf("%d : %d\n", i, p->valor);
         p = p->proximo;
-        qtd++;
+        i++;
     }
 }
-
-void reinicializar_fila(Fila *f)
-{
-    Node *n = f->ultimo;
-
-    while (f->ultimo != NULL)
-    {
-        f->ultimo = f->ultimo->proximo;
-        free(n);
-        n = f->ultimo;
-    }
-}
-    

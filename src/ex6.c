@@ -13,19 +13,19 @@ typedef struct Node
     Node *proximo;
 } Node;
 
-typedef struct Fila
+typedef struct Fila_dinamica
 {
     Node* ultimo;
     int tamanho;
-} Fila;
+} Fila_dinamica;
 
-void inicializar_fila(Fila *f)
+void inicializar_fila(Fila_dinamica *f)
 {
     f->ultimo = NULL;
     f->tamanho = 0;
 }
 
-void push(Fila *f, ELEMENTO v)
+void push(Fila_dinamica *f, ELEMENTO v)
 {
     Node *n = (Node*)malloc(sizeof(Node));
     n->valor = v;
@@ -46,7 +46,7 @@ void push(Fila *f, ELEMENTO v)
     f->tamanho++;
 }
 
-bool pop(Fila *f, ELEMENTO *v)
+bool pop(Fila_dinamica *f, ELEMENTO *v)
 {
     if (f->ultimo == NULL)
     {
@@ -62,7 +62,7 @@ bool pop(Fila *f, ELEMENTO *v)
     return true;
 }
 
-int tamanho_fila(Fila *f)
+int tamanho_fila(Fila_dinamica *f)
 {
     return f->tamanho;
 }
