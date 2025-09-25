@@ -1,6 +1,7 @@
 #include "filaex8.h"
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
 int main()
 {
@@ -30,7 +31,7 @@ int main()
             scanf("%s", &sintoma[0]);
             char resp;
             printf("Urgente? (S/N): ");
-            scanf("%c", resp);
+            scanf(" %c", &resp);
 
             struct PACIENTE paciente;
             strcpy(paciente.nome, nome);
